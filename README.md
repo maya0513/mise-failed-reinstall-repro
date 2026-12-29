@@ -8,7 +8,7 @@ Is this difference intended? As with system installs, it seems natural for a fai
 
 ![An ordinary install removes first and then fails, leaving nothing, while a system install prepares the replacement first and fails, leaving asset 1 running](diagram.svg)
 
-This repository reproduces that behavior. I noticed the difference while working on a separate bug report, [mise-rolling-lockfile-repro](https://github.com/maya0513/mise-rolling-lockfile-repro). It uses a small stand-in plugin with one ordinary version, `1.0.0`, and two tiny local archives, asset 1 and asset 2. No rolling version and no lockfile are involved.
+This repository reproduces a failed reinstall for an ordinary install. I noticed the difference while working on a separate bug report, [mise-rolling-lockfile-repro](https://github.com/maya0513/mise-rolling-lockfile-repro). It uses a small stand-in plugin with one version, `1.0.0`, and two tiny local archives, asset 1 and asset 2. No rolling version and no lockfile are involved.
 
 ## Reproduction
 
@@ -25,7 +25,7 @@ repro-tool = "./plugin"
 repro-tool = "1.0.0"
 ```
 
-Version `1.0.0` serves asset 1. `mise install` installs it, and the installed tool runs.
+The artifact served for version `1.0.0` is asset 1. `mise install` installs it, and the installed tool runs.
 
 Then suppose the artifact served for version `1.0.0` is replaced with asset 2, while the recorded checksum stays asset 1's. The version name and the recorded checksum are unchanged; the downloaded file is different.
 
@@ -41,7 +41,7 @@ The script runs a sequence of checks in a temporary directory with isolated mise
 
 ### Expected
 
-`mise install --force repro-tool@1.0.0` fails with a checksum mismatch, and the previously installed asset 1 remains in place and keeps running. The failed reinstall changes nothing that was already installed.
+The expected result is that `mise install --force repro-tool@1.0.0` fails with a checksum mismatch, and the previously installed asset 1 remains in place and keeps running. The failed reinstall changes nothing that was already installed.
 
 ### Actual
 
@@ -55,7 +55,7 @@ Actual:   15bc8498d23f22e6025b6ec31200cb88ffd2317380bb0b92295a188fddc23ade
 
 Serving asset 1 again and running `mise install` recovers: version `1.0.0` installs and the tool runs. Until then, the version that worked before the reinstall is gone.
 
-That a reinstall removes the old install before fetching the new one is [documented](https://mise.en.dev/dev-tools/verify-tools.html).
+That an ordinary reinstall removes the old install before fetching the new one is [documented](https://mise.en.dev/dev-tools/verify-tools.html).
 
 ### How the reproduction works
 
