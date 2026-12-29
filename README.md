@@ -53,6 +53,8 @@ Actual:   15bc8498d23f22e6025b6ec31200cb88ffd2317380bb0b92295a188fddc23ade
 
 Serving asset 1 again and running `mise install` recovers: version `1.0.0` installs and the tool runs. Until then, the version that worked before the reinstall is gone.
 
+That a reinstall removes the old install before fetching the new one is [documented](https://mise.en.dev/dev-tools/verify-tools.html). For [system installs](https://mise.en.dev/dev-tools/system-installs.html), however, mise prepares the replacement before it changes the existing installation. I would expect a failed reinstall to leave the working version in place for ordinary installs as well.
+
 ### How the reproduction works
 
 - `plugin/` is a minimal vfox plugin with one version, `1.0.0`, returned from `Available`, with the artifact URL and the recorded asset 1 `sha256` from `PreInstall`.
