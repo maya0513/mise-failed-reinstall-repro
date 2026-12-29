@@ -62,5 +62,5 @@ Serving asset 1 again and running `mise install` recovers: version `1.0.0` insta
 ### How the reproduction works
 
 - `plugin/` is a minimal vfox plugin with one version, `1.0.0`, returned from `Available`, with the artifact URL and the recorded asset 1 `sha256` from `PreInstall`.
-- `plugin/artifact.txt` contains `1` or `2` and selects which asset version `1.0.0` currently serves. The script flips it to simulate the publisher replacing the artifact under the same version, then clears the mise cache, standing in for the cache expiring after an upstream artifact changes.
+- `plugin/artifact.txt` contains `1` or `2` and selects which asset version `1.0.0` serves. The script switches it to simulate the publisher replacing the artifact under the same version, then clears the mise cache, standing in for the cache expiring after an upstream artifact changes.
 - `assets/` holds the two tiny tarballs. Each contains a `repro-tool` script that prints its number. `repro.sh` serves them over localhost HTTP, standing in for the publisher's download server.
