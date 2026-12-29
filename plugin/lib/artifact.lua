@@ -1,12 +1,6 @@
 local M = {}
 
--- Version 1.0.0 has one recorded checksum, asset 1's. The artifact served
--- for that version can change: plugin/artifact.txt selects asset 1 or
--- asset 2, so repro.sh can simulate the publisher replacing the artifact
--- under the same version while the recorded checksum stays asset 1's.
--- repro.sh passes the artifact file path and the asset server base URL
--- through the environment, because the port is chosen at runtime and
--- hooks cannot locate the copied plugin directory.
+-- Version 1.0.0 has one recorded checksum, asset 1's. The artifact served for that version can change: plugin/artifact.txt selects asset 1 or asset 2, so repro.sh can simulate the publisher replacing the artifact under the same version while the recorded checksum stays asset 1's. repro.sh passes the artifact file path and the asset server base URL through the environment, because the port is chosen at runtime and hooks cannot locate the copied plugin directory.
 local files = {
     ["1"] = "repro-tool-1.tar.gz",
     ["2"] = "repro-tool-2.tar.gz",
