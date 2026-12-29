@@ -1,0 +1,5 @@
+[plugins]
+repro-tool = "./plugin"
+
+[tools]
+repro-tool = "1.0.0"
