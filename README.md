@@ -6,7 +6,7 @@ So for ordinary installs, a failed reinstall removes the version that was workin
 
 Is this difference intended? As with system installs, it seems natural for a failed reinstall to leave the working version in place for ordinary installs as well.
 
-![Version 1.0.0 is installed from asset 1 and runs, a forced reinstall downloads asset 2 and fails the asset 1 checksum check, and afterwards nothing remains installed](diagram.svg)
+![An ordinary install removes first and then fails, leaving nothing, while a system install prepares the replacement first and fails, leaving asset 1 running](diagram.svg)
 
 This repository reproduces that behavior. I noticed the difference while working on a separate bug report, [mise-rolling-lockfile-repro](https://github.com/maya0513/mise-rolling-lockfile-repro). It uses a small stand-in plugin with one ordinary version, `1.0.0`, and two tiny local archives, asset 1 and asset 2. No rolling version and no lockfile are involved.
 
