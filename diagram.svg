@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">
   <rect x="0" y="0" width="720" height="300" fill="#ffffff"/>
-  <text x="195" y="32" text-anchor="middle" fill="#57606a">ordinary install</text>
-  <text x="525" y="32" text-anchor="middle" fill="#57606a">system install</text>
+  <text x="195" y="32" text-anchor="middle" fill="#57606a">system install</text>
+  <text x="525" y="32" text-anchor="middle" fill="#57606a">ordinary install</text>
 
   <rect x="45" y="48" width="300" height="36" fill="#ddf4ff" stroke="#54aeff"/>
   <text x="195" y="71" text-anchor="middle" fill="#1f2328">1.0.0 = asset 1, runs</text>
@@ -11,20 +11,20 @@
   <path d="M195 84 V112" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
   <path d="M525 84 V112" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-  <rect x="45" y="120" width="300" height="54" fill="#ffebe9" stroke="#ff8182"/>
-  <text x="195" y="143" text-anchor="middle" fill="#1f2328">removes first, then downloads</text>
-  <text x="195" y="163" text-anchor="middle" fill="#cf222e">checksum mismatch, fails</text>
-  <rect x="375" y="120" width="300" height="54" fill="#dafbe1" stroke="#4ac26b"/>
-  <text x="525" y="143" text-anchor="middle" fill="#1f2328">prepares replacement first</text>
-  <text x="525" y="163" text-anchor="middle" fill="#1f2328">checksum mismatch, fails</text>
+  <rect x="45" y="120" width="300" height="54" fill="#dafbe1" stroke="#4ac26b"/>
+  <text x="195" y="143" text-anchor="middle" fill="#1f2328">prepares replacement first</text>
+  <text x="195" y="163" text-anchor="middle" fill="#1f2328">checksum mismatch, fails</text>
+  <rect x="375" y="120" width="300" height="54" fill="#ffebe9" stroke="#ff8182"/>
+  <text x="525" y="143" text-anchor="middle" fill="#1f2328">removes first, then downloads</text>
+  <text x="525" y="163" text-anchor="middle" fill="#cf222e">checksum mismatch, fails</text>
 
   <path d="M195 174 V202" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
   <path d="M525 174 V202" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-  <rect x="45" y="210" width="300" height="36" fill="#fff1e5" stroke="#d4a72c"/>
-  <text x="195" y="233" text-anchor="middle" fill="#1f2328">nothing remains</text>
-  <rect x="375" y="210" width="300" height="36" fill="#ddf4ff" stroke="#54aeff"/>
-  <text x="525" y="233" text-anchor="middle" fill="#1f2328">asset 1 remains, runs</text>
+  <rect x="45" y="210" width="300" height="36" fill="#ddf4ff" stroke="#54aeff"/>
+  <text x="195" y="233" text-anchor="middle" fill="#1f2328">asset 1 remains, runs</text>
+  <rect x="375" y="210" width="300" height="36" fill="#fff1e5" stroke="#d4a72c"/>
+  <text x="525" y="233" text-anchor="middle" fill="#1f2328">nothing remains</text>
 
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
