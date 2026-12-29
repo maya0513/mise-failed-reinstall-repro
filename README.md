@@ -1,6 +1,6 @@
 # mise-failed-reinstall-repro
 
-Reinstalling in mise differs by where the tool is installed. For [system installs](https://mise.en.dev/dev-tools/system-installs.html), mise prepares the replacement before it changes the existing installation. For ordinary installs, mise removes the existing installation before fetching the new one.
+Reinstalling in mise differs by where the tool is installed. For [system installs](https://mise.en.dev/dev-tools/system-installs.html), mise prepares the replacement before it changes the existing installation. For ordinary installs, mise [removes the existing installation before fetching the new one](https://mise.en.dev/dev-tools/verify-tools.html).
 
 So for ordinary installs, a failed reinstall removes the version that was working. If the artifact served for the version no longer matches the recorded checksum, `mise install --force` fails with a checksum mismatch, and afterwards no install of that version remains: a tool that ran before the reinstall no longer runs.
 
