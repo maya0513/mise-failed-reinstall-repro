@@ -1,6 +1,6 @@
 # mise-failed-reinstall-repro
 
-Reinstalling in mise differs by where the tool is installed.
+What happens when a reinstall fails in mise differs by where the tool is installed.
 
 For [system installs](https://mise.en.dev/dev-tools/system-installs.html), mise prepares the replacement before it changes the existing installation. If the reinstall fails, the previous version remains, so the tool keeps running.
 
