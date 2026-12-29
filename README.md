@@ -6,7 +6,7 @@ When the reinstall fails, however, the previous install is removed as well. If t
 
 ![Version 1.0.0 is installed from asset 1 and runs, a forced reinstall downloads asset 2 and fails the asset 1 checksum check, and afterwards nothing remains installed](diagram.svg)
 
-I found this while reproducing a separate problem with rolling versions and `mise.lock`, where the same forced reinstall appeared as a side observation. This repository reproduces it on its own with a small stand-in plugin: one ordinary version, `1.0.0`, and two tiny local archives, asset 1 and asset 2. No rolling version and no lockfile are involved.
+I found this while working on a separate bug report, [mise-rolling-lockfile-repro](https://github.com/maya0513/mise-rolling-lockfile-repro). This repository reproduces it on its own with a small stand-in plugin: one ordinary version, `1.0.0`, and two tiny local archives, asset 1 and asset 2. No rolling version and no lockfile are involved.
 
 ## Reproduction
 
@@ -39,11 +39,7 @@ The script runs a sequence of checks in a temporary directory with isolated mise
 
 ### Expected
 
-This result is expected:
-
-- `mise install --force repro-tool@1.0.0` fails with a checksum mismatch, and the previously installed asset 1 remains in place and keeps running.
-
-The failed reinstall changes nothing that was already installed.
+`mise install --force repro-tool@1.0.0` fails with a checksum mismatch, and the previously installed asset 1 remains in place and keeps running. The failed reinstall changes nothing that was already installed.
 
 ### Actual
 
