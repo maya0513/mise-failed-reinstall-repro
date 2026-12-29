@@ -12,6 +12,8 @@ Is this difference intended?
 
 This repository reproduces a failed reinstall for an ordinary install. It uses a small stand-in plugin with one version, `1.0.0`, and two tiny local archives, asset 1 and asset 2, so that the served artifact and the recorded checksum can be switched locally. No rolling version and no lockfile are involved.
 
+I noticed the difference while working on a separate bug report, [mise-rolling-lockfile-repro](https://github.com/maya0513/mise-rolling-lockfile-repro).
+
 ## Reproduction
 
 ### Setup
@@ -64,5 +66,3 @@ That an ordinary reinstall removes the old install before fetching the new one i
 - `plugin/` is a minimal vfox plugin with one version, `1.0.0`, returned from `Available`, with the artifact URL and the recorded asset 1 `sha256` from `PreInstall`.
 - `plugin/artifact.txt` contains `1` or `2` and selects which asset version `1.0.0` currently serves. The script flips it to simulate the publisher replacing the artifact under the same version, then clears the mise cache, standing in for the cache expiring after an upstream artifact changes.
 - `assets/` holds the two tiny tarballs. Each contains a `repro-tool` script that prints its number. `repro.sh` serves them over localhost HTTP, standing in for the publisher's download server.
-
-I noticed the difference while working on a separate bug report, [mise-rolling-lockfile-repro](https://github.com/maya0513/mise-rolling-lockfile-repro).
