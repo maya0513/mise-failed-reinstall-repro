@@ -8,7 +8,7 @@ Is this difference intended? As with system installs, it seems natural for a fai
 
 ![An ordinary install removes first and then fails, leaving nothing, while a system install prepares the replacement first and fails, leaving asset 1 running](diagram.svg)
 
-This repository reproduces a failed reinstall for an ordinary install. I noticed the difference while working on a separate bug report, [mise-rolling-lockfile-repro](https://github.com/maya0513/mise-rolling-lockfile-repro). It uses a small stand-in plugin with one version, `1.0.0`, and two tiny local archives, asset 1 and asset 2. No rolling version and no lockfile are involved.
+This repository reproduces a failed reinstall for an ordinary install. I noticed the difference while working on a separate bug report, [mise-rolling-lockfile-repro](https://github.com/maya0513/mise-rolling-lockfile-repro). It uses a small stand-in plugin with one version, `1.0.0`, and two tiny local archives, asset 1 and asset 2, so that the served artifact and the recorded checksum can be switched locally. No rolling version and no lockfile are involved.
 
 ## Reproduction
 
