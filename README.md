@@ -4,6 +4,8 @@ Reinstalling a version that is already installed replaces the working install. W
 
 When the reinstall fails, however, the previous install is removed as well. If the artifact served for the version no longer matches the recorded checksum, `mise install --force` fails with a checksum mismatch, and afterwards no install of that version remains: a tool that ran before the reinstall no longer runs.
 
+For [system installs](https://mise.en.dev/dev-tools/system-installs.html), mise prepares the replacement before it changes the existing installation. Is it intended that, for ordinary installs, a failed reinstall removes the version that was working?
+
 ![Version 1.0.0 is installed from asset 1 and runs, a forced reinstall downloads asset 2 and fails the asset 1 checksum check, and afterwards nothing remains installed](diagram.svg)
 
 I found this while working on a separate bug report, [mise-rolling-lockfile-repro](https://github.com/maya0513/mise-rolling-lockfile-repro). This repository reproduces it on its own with a small stand-in plugin: one ordinary version, `1.0.0`, and two tiny local archives, asset 1 and asset 2. No rolling version and no lockfile are involved.
@@ -53,7 +55,7 @@ Actual:   15bc8498d23f22e6025b6ec31200cb88ffd2317380bb0b92295a188fddc23ade
 
 Serving asset 1 again and running `mise install` recovers: version `1.0.0` installs and the tool runs. Until then, the version that worked before the reinstall is gone.
 
-That a reinstall removes the old install before fetching the new one is [documented](https://mise.en.dev/dev-tools/verify-tools.html). For [system installs](https://mise.en.dev/dev-tools/system-installs.html), however, mise prepares the replacement before it changes the existing installation. Is it intended that, for ordinary installs, a failed reinstall removes the version that was working?
+That a reinstall removes the old install before fetching the new one is [documented](https://mise.en.dev/dev-tools/verify-tools.html).
 
 ### How the reproduction works
 
