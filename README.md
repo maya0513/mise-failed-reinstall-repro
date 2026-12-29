@@ -1,14 +1,14 @@
 # mise-failed-reinstall-repro
 
-Reinstalling a version that is already installed replaces the working install. With `mise install --force`, mise downloads the artifact for that version again and installs it over the previous one.
+Reinstalling in mise differs by where the tool is installed. For [system installs](https://mise.en.dev/dev-tools/system-installs.html), mise prepares the replacement before it changes the existing installation. For ordinary installs, mise removes the existing installation before fetching the new one.
 
-When the reinstall fails, however, the previous install is removed as well. If the artifact served for the version no longer matches the recorded checksum, `mise install --force` fails with a checksum mismatch, and afterwards no install of that version remains: a tool that ran before the reinstall no longer runs.
+So for ordinary installs, a failed reinstall removes the version that was working. If the artifact served for the version no longer matches the recorded checksum, `mise install --force` fails with a checksum mismatch, and afterwards no install of that version remains: a tool that ran before the reinstall no longer runs.
 
-For [system installs](https://mise.en.dev/dev-tools/system-installs.html), mise prepares the replacement before it changes the existing installation. Is it intended that, for ordinary installs, a failed reinstall removes the version that was working?
+Is this difference intended? As with system installs, it seems natural for a failed reinstall to leave the working version in place for ordinary installs as well.
 
 ![Version 1.0.0 is installed from asset 1 and runs, a forced reinstall downloads asset 2 and fails the asset 1 checksum check, and afterwards nothing remains installed](diagram.svg)
 
-I found this while working on a separate bug report, [mise-rolling-lockfile-repro](https://github.com/maya0513/mise-rolling-lockfile-repro). This repository reproduces it on its own with a small stand-in plugin: one ordinary version, `1.0.0`, and two tiny local archives, asset 1 and asset 2. No rolling version and no lockfile are involved.
+This repository reproduces that behavior. I noticed the difference while working on a separate bug report, [mise-rolling-lockfile-repro](https://github.com/maya0513/mise-rolling-lockfile-repro). It uses a small stand-in plugin with one ordinary version, `1.0.0`, and two tiny local archives, asset 1 and asset 2. No rolling version and no lockfile are involved.
 
 ## Reproduction
 
