@@ -1,6 +1,6 @@
 # mise-failed-reinstall-repro
 
-> This problem was fixed in mise, and the fix was merged on 2026-12-30. This repository is archived.
+> This problem was fixed in mise, and the fix was merged on 2026-12-30 (jdx/mise#17851). This repository is archived.
 
 What happens when a reinstall fails in mise differs by where the tool is installed.
 
